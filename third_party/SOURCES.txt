@@ -1,0 +1,73 @@
+第三方组件、源码与修改说明
+
+本文件与 licenses 目录应随应用一起分发。
+GIF轻压自身的 Python 源码按 MIT License 发布；其第三方组件保持各自原有许可。
+应用未修改以下组件。压缩引擎 gifsicle 以独立子进程调用，Qt 以动态链接库形式加载。
+
+组件与出处
+
+Gifsicle 1.97
+版权所有 Eddie Kohler 及各贡献者，GPL-2.0-only。
+项目：https://www.lcdf.org/gifsicle/
+Windows port 维护者：Jernej Simončič
+二进制：https://eternallybored.org/misc/gifsicle/releases/gifsicle-1.97-win64.zip
+对应源码：https://eternallybored.org/misc/gifsicle/src/gifsicle-1.97.tar.gz
+源码包 third_party/gifsicle-1.97.tar.gz 包含完整对应源代码；GPL 文本见 licenses/gifsicle-GPL-2.0.txt。
+Windows 下可参考归档中的 src/Makefile.w32 / Makefile.bcc 使用兼容的编译工具构建。
+允许用兼容接口的自编译版本替换 app/bin/gifsicle.exe，然后重新打包。
+
+Qt Base 6.10.2 / Qt Core、Qt Gui、Qt Widgets、Qt Network 与 GIF / ICO / Windows 平台插件
+版权所有 The Qt Company Ltd. 及各贡献者，按 LGPL-3.0 等组件原有许可证提供。
+本应用包含上述动态库；Qt Network 是绑定的运行库依赖，应用不进行联网文件处理。
+本应用不使用 Qt WebEngine、Qt QML、Qt Quick。
+项目：https://www.qt.io/
+QtBase 对应源码：https://github.com/qt/qtbase/tree/v6.10.2
+源代码归档：https://codeload.github.com/qt/qtbase/tar.gz/refs/tags/v6.10.2
+源码包 third_party/qtbase-v6.10.2.tar.gz 包含对应源码。
+LGPLv3 / GPLv3 全文见 licenses/LGPL-3.0.txt 与 licenses/GPL-3.0.txt。
+QtBase 的第三方库许可与版权元数据保留在 licenses/QtBase-6.10.2 中。
+
+PySide6 与 Shiboken6 6.10.2
+版权所有 The Qt Company Ltd. 及各贡献者，按 LGPL-3.0 等组件原有许可证提供。
+项目：https://doc.qt.io/qtforpython-6/
+对应源码：https://github.com/pyside/pyside-setup/tree/v6.10.2
+源代码归档：https://codeload.github.com/pyside/pyside-setup/tar.gz/refs/tags/v6.10.2
+源码包 third_party/pyside-setup-v6.10.2.tar.gz 包含对应源码。
+其第三方许可与版权元数据保留在 licenses/PySide-Shiboken-6.10.2 中。
+
+Pillow 12.2.0
+版权所有 Fredrik Lundh、Secret Labs AB、Pillow contributors 等，HPND 等许可。
+项目：https://python-pillow.org/
+对应源码：https://github.com/python-pillow/Pillow/tree/12.2.0
+许可文本见 licenses/Pillow-LICENSE（含依赖库版权声明）。
+Pillow 在应用中只参与 GIF 解码与精确索引图像构造，不调用其 quantize / resize 做压缩。
+
+CPython 3.13.0
+版权所有 Python Software Foundation 及各贡献者，Python Software Foundation License 等。
+项目及对应源码：https://www.python.org/downloads/release/python-3130/
+许可文本见 licenses/Python-LICENSE.txt。
+
+PyInstaller 6.21.0
+版权所有 PyInstaller Development Team，GPL-2.0-or-later WITH Bootloader-exception。
+该例外允许发布其打包的应用。许可文本见 licenses/PyInstaller-COPYING.txt。
+项目及源码：https://github.com/pyinstaller/pyinstaller/tree/v6.21.0
+
+Qt / PySide6 动态库替换、修改与重新构建
+
+本分发不限制用户修改库或为调试这些修改而进行逆向工程。
+应用源码和构建脚本随附，可使用兼容接口的修改版 Qt / PySide6 重新运行或打包。
+
+推荐的替换方式：
+1. 解压应用源码，用 Windows x64 Python 3.13 安装 requirements.txt。
+2. 使用原组件归档中的构建说明，在相容的 Windows x64 工具链下构建需要修改的组件。
+3. 将虚拟环境内 PySide6 / shiboken6 对应 DLL、Python 扩展及 plugins 替换为接口兼容版本。
+4. 运行 launcher.py 验证，或执行 build.ps1 -SkipInstall -Onedir 构建目录版本。
+5. 目录版的 Qt DLL 和插件位于程序的 _internal/PySide6 子目录，可直接替换兼容动态库后运行。
+
+单文件 exe 运行时会把 Python / Qt 动态库解包到临时目录后加载。
+为了方便永久替换、调试和重新组合，随附完整应用源码与 -Onedir 构建路径。
+应用没有用于阻止库替换的签名验证或安装锁定，也不要求用户接受禁止修改的条款。
+完整 LGPL / GPL 文本中的权利与义务保持不变。
+
+第三方源码归档校验值见 third_party/SOURCE-SHA256.txt。
+上述许可副本来自相应版本的公开上游源码 / 已安装 wheel，保留其版权与无担保声明。

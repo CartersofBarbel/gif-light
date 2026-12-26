@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+build/
+dist/
+outputs/
+tests/fixtures/
+tests/results/
+tests/meta-stats.json
+third_party/qtbase-*.tar.gz
+third_party/pyside-setup-*.tar.gz
+.idea/
+.vscode/
+Thumbs.db

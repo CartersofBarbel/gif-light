@@ -1,0 +1,11 @@
+* text=auto
+*.py text eol=lf
+*.ps1 text eol=crlf
+*.md text eol=lf
+*.spec text eol=lf
+*.png binary
+*.gif binary
+*.ico binary
+*.exe binary
+*.tar.gz binary
+third_party/licenses/** -text
